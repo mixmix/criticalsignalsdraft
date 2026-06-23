@@ -1,0 +1,27 @@
+# ── OS / editor cruft ──
+.DS_Store
+Thumbs.db
+*.swp
+
+# ── Node ──
+node_modules/
+
+# ── Local render / debug artifacts ──
+assets/R_*.png
+assets/_*.png
+
+# ── Private data — MUST NOT be published ──
+*.csv
+/people images/
+
+# ── Working / source-only files, not part of the published site ──
+/splash images/
+/logos/
+/1 homepage.png
+/2 about.png
+/3 who.png
+/4 call.png
+/CRITICAL SIGNALS LOGO TEXT.svg
+/CRITICAL SIGNALS SPORE LOGO.svg
+/black-logo.svg
+/cream-logo.svg

@@ -1,0 +1,247 @@
+/* Critical Signals — shared styles */
+@font-face{
+  font-family:"D-DIN";
+  src:url("../font/D-DIN.woff2") format("woff2");
+  font-weight:400;font-style:normal;font-display:swap;
+}
+@font-face{
+  font-family:"D-DIN";
+  src:url("../font/D-DIN-Bold.woff2") format("woff2");
+  font-weight:700;font-style:normal;font-display:swap;
+}
+
+:root{
+  --ink:#111111;
+  --white:#ffffff;
+  --pad:clamp(26px,2.6vw,50px);       /* OUTER line: every white-box LEFT edge sits here */
+  --tpad:clamp(24px,3.3vw,64px);      /* inner text padding; text line = pad + tpad */
+  --boxw:min(988px,calc(54vw - var(--pad)));  /* UNIVERSAL text-box width: left=pad, right≈54% */
+  --markw:min(calc(67vw - 1.34 * var(--pad)),1300px);  /* wordmark width — identical in header & footer (parent-independent) */
+  --navh:clamp(82px,6.4vw,122px);     /* white menu-bar height */
+  --sans:"D-DIN","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+
+*{box-sizing:border-box;}
+/* base size scales with viewport so it matches the 1920px design */
+html{font-size:clamp(20px,1.45vw,26px);-webkit-text-size-adjust:100%;}
+body{
+  margin:0;font-family:var(--sans);color:var(--ink);background:var(--white);
+  font-size:1rem;line-height:1.42;letter-spacing:0;
+}
+img{max-width:100%;display:block;}
+a{color:inherit;}
+
+/* Uniform type — everything is body size; only bold + caps differ */
+h1,h2,h3,h4,p,li,figcaption{font-size:1rem;font-weight:400;margin:0;line-height:1.42;}
+strong,b,h2,h3,h4,.bold{font-weight:700;}
+.caps{text-transform:uppercase;}
+
+/* ====================== STICKY MENU BAR ======================
+   z-stack at the menu line, low to high:
+   photos / spores / footer-wordmark (<50)  <  white menu strip (50)
+   <  header wordmark (54)  <  white text boxes + their text (55)  <  nav text (70)
+   so the wordmark sits over the white strip but under the text boxes,
+   and the nav stays readable above everything. */
+.menu-bg{position:sticky;top:0;height:var(--navh);background:var(--white);z-index:50;}
+.menubar{
+  position:sticky;top:0;margin-top:calc(var(--navh) * -1);z-index:70;background:transparent;
+  min-height:var(--navh);
+  display:flex;align-items:center;justify-content:flex-end;
+  padding:0 var(--pad);
+}
+/* persistent small black spore at the far right — links home */
+.menu-home{flex:0 0 auto;display:flex;align-items:center;line-height:0;}
+.menu-home img{height:clamp(44px,3.6vw,64px);width:auto;filter:brightness(0);display:block;}
+/* right-aligned group: the 3 links + the spore, evenly spaced from the first link to the spore */
+.menubar ul{
+  display:flex;justify-content:space-between;align-items:center;
+  width:min(50%,1010px);list-style:none;margin:0;padding:0;gap:14px;
+}
+.menubar li{list-style:none;}
+.menu-home-li{flex:0 0 auto;}
+.menubar a{
+  text-decoration:none;text-transform:uppercase;font-weight:400;
+  font-size:1.02rem;line-height:1.12;display:block;
+}
+.menubar a:hover,.menubar a.is-active{text-decoration:underline;text-underline-offset:4px;}
+
+/* ====================== HERO (shared) ====================== */
+/* photo band at the top: image scales to full width, white below it.
+   the hero is pulled UP under the menubar so the wordmark slides over it. */
+.hero{
+  position:relative;padding:0 var(--pad);margin-top:calc(var(--navh) * -1);
+  background-repeat:no-repeat;background-position:top center;
+  background-size:100% auto;background-color:var(--white);
+}
+/* wordmark: over the white strip (z40), under the text boxes (z55) */
+.mark{display:block;width:var(--markw);position:relative;z-index:54;margin-top:clamp(22px,1.6vw,32px);}
+.mark img{width:100%;height:auto;}
+
+/* the page grid: UNIVERSAL text box (left col) + spore/dates rail (right col) */
+.grid{
+  display:grid;grid-template-columns:var(--boxw) minmax(0,1fr);
+  gap:0;align-items:start;position:relative;
+}
+/* THE universal white text box — same left/right margins everywhere, over the images */
+.col{
+  position:relative;z-index:55;background:var(--white);
+  padding:clamp(24px,2.4vw,44px) var(--tpad) clamp(40px,4vw,72px);
+}
+.col p{margin:0 0 26px;line-height:1.5;}
+.col li{line-height:1.5;}
+.col h2,.col h3,.col h4{margin:0 0 2px;}
+/* section headings on inner pages get generous space above (themes/people override below) */
+.col h3{margin-top:clamp(40px,3.8vw,62px);}
+.col h4{margin-top:clamp(22px,2vw,32px);}
+.col .intro{text-transform:uppercase;font-weight:400;line-height:1.34;margin:0 0 10px;}
+.theme h3{margin-top:6px;}
+.theme h4{margin-top:clamp(22px,2vw,32px);}
+.theme p{margin:0 0 4px;}
+
+/* INNER pages: pull the white column UP so it overlaps the lower wordmark */
+.hero--inner .col{margin-top:-7vw;}
+/* INNER pages: push the rail content DOWN to the foot of the photo band */
+.hero--inner .rail{padding-top:30vw;}
+
+/* HOMEPAGE: the single continuous column starts low over the photo */
+.hero--home .grid{margin-top:calc(17vw - 80px);}
+.hero--home .rail{margin-top:0;}
+/* CTAs inside the column — generous space above and below the buttons */
+.col .cta-row{margin:clamp(34px,3.4vw,56px) 0 clamp(38px,3.8vw,62px);}
+/* Areas of Focus block sits at the foot of the column */
+.col .focus{margin-top:clamp(34px,3.2vw,52px);}
+.col .note{margin-top:16px;}
+/* middle image (home / who): pulled up so the column ends OVER its top */
+main>section.imgband{margin-top:-26vw;margin-bottom:0;position:relative;z-index:1;}
+
+/* hero CTAs */
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px;max-width:600px;}
+.cta{
+  flex:1 1 200px;min-height:54px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  padding:12px 16px;font:inherit;font-weight:700;text-transform:uppercase;
+  text-decoration:none;cursor:pointer;border:2px solid var(--ink);font-size:.86rem;
+}
+.cta--solid{background:var(--ink);color:#fff;}
+.cta--solid:hover{background:#000;}
+.cta--outline{background:transparent;color:#8a8a8a;}
+.cta--outline:hover{border-color:#000;}
+.cta--outline input{
+  width:100%;border:none;background:transparent;font:inherit;font-size:.86rem;font-weight:700;
+  text-transform:uppercase;text-align:center;color:var(--ink);outline:none;padding:0;
+}
+.cta--outline input::placeholder{color:#9a9a9a;text-transform:uppercase;}
+
+/* hand-drawn dividers */
+.divider{width:100%;max-width:none;height:auto;opacity:.85;margin:34px 0;display:block;}
+
+/* focus list */
+.focus h2,.focus h3{margin:0 0 6px;}
+.focus ul{list-style:none;padding:0;margin:0;}
+.focus li{padding:1px 0 1px 22px;position:relative;}
+.focus li::before{content:"•";position:absolute;left:2px;}
+
+/* right rail: big spore (extends BEHIND the white column) + black dates.
+   z-index:2 keeps the parallaxing spore + dates IN FRONT of the middle image (z-index:1). */
+.rail{position:relative;z-index:2;}
+.rail .spore{
+  width:130%;max-width:none;position:relative;z-index:1;
+  margin:0 0 0 -24%;display:block;
+}
+.bigdates{
+  position:relative;z-index:1;margin-top:-20%;
+  padding-left:clamp(24px,2.8vw,56px);   /* gap between the white body box and the dates */
+  font-weight:400;line-height:1.04;text-transform:uppercase;color:var(--ink);
+  font-size:clamp(40px,4.5vw,88px);
+}
+.bigdates span{display:block;}
+.bigdates .gap{height:.42em;}
+
+/* ====== MIDDLE IMAGE BAND (home / who): full-width, uncropped natural 16:9 ====== */
+.imgband{position:relative;}
+.imgband__photo{display:block;width:100%;height:auto;}   /* full width, natural height — NEVER cropped */
+
+/* ============ FOOTER — single component ============ */
+/* Sits in the gap BETWEEN two images: the middle image above and the footer image
+   below. Sign-up and support are 54%-wide white boxes (the photo shows to their
+   right); the logos are a full-width white band between them. The box ends above the
+   wordmark, which drops off the bottom of the footer image. */
+.footerbox{
+  position:relative;z-index:2;
+  margin-left:var(--pad);margin-right:var(--pad);   /* positioning wrapper only — NO background */
+}
+/* on 3-image pages the box is pulled UP to overlap the bottom of the middle image */
+main + footer .footerbox{margin-top:calc(-1 * clamp(150px,16vw,320px));}
+/* sign-up + support: 54% white text boxes — the IMAGE shows to their right */
+.footerbox .signup,
+.footerbox .support{
+  background:var(--white);width:var(--boxw);
+  padding:clamp(34px,3.6vw,58px) var(--tpad);
+}
+/* logos: FULL-WIDTH white band, big space above and below */
+.footerbox .logos{
+  background:var(--white);
+  display:flex;align-items:center;justify-content:space-between;gap:clamp(20px,3vw,50px);flex-wrap:wrap;
+  padding:clamp(60px,6.4vw,118px) var(--tpad);
+}
+.footerbox .logos img{height:clamp(58px,5.6vw,98px);width:auto;}
+
+/* footer image: pulled UP so the box overlaps its TOP; wordmark + spore drop off the bottom */
+.endband{position:relative;overflow:hidden;z-index:0;margin-top:calc(-1 * clamp(110px,12vw,240px));}
+.endband__photo{display:block;width:100%;height:auto;}   /* full width, natural 16:9 — NEVER cropped */
+
+/* sign-up + support typography */
+.signup h2{margin:0 0 clamp(22px,2.2vw,38px);}
+.signup p{margin:0 0 clamp(30px,3.2vw,56px);}
+.signup form{display:flex;gap:14px;flex-wrap:wrap;margin:0;}
+.signup .direct{margin:clamp(40px,4.2vw,74px) 0 0;}
+.signup .direct a{display:inline-block;margin-top:6px;}
+.signup input[type=email]{
+  flex:1;min-width:200px;padding:15px 16px;border:1px solid #d3cfc4;font:inherit;font-size:.9rem;
+  background:#faf9f5;text-align:left;
+}
+.signup input[type=email]:focus::placeholder{color:transparent;}   /* placeholder clears on click/focus */
+.signup button{
+  padding:15px 26px;border:none;background:var(--ink);color:#fff;font:inherit;font-size:.9rem;font-weight:700;
+  text-transform:uppercase;cursor:pointer;
+}
+.signup button:hover{background:#000;}
+.support p{margin:0 0 clamp(14px,1.6vw,24px);}
+.support p:last-child{margin-bottom:0;}
+
+/* wordmark + spore DROP OFF the bottom of the page (clipped by the image foot) */
+.endband__mark{position:absolute;left:var(--pad);bottom:-5%;width:var(--markw);z-index:54;}
+.endband__mark img{width:100%;display:block;}
+.endband__spore{position:absolute;right:-9%;bottom:-12%;width:min(39%,745px);z-index:54;}
+
+/* ====================== PEOPLE ====================== */
+.person{padding:clamp(20px,2.4vw,36px) 0 0;}
+.person:first-child{padding-top:0;}
+.person__name{font-weight:700;text-transform:uppercase;margin:0 0 12px;}
+/* person photos: the provided square images, full column width, uncropped (natural height) */
+.person__photo{width:100%;height:auto;filter:grayscale(1);background:#3a3a3a;margin:0 0 14px;}
+.person__photo--empty{width:100%;aspect-ratio:1/1;background:#3a3a3a;margin:0 0 14px;}
+.person__role{font-weight:700;margin:0 0 14px;}
+.person__body p{margin:0 0 11px;white-space:pre-line;}
+.person__body h4{margin:16px 0 1px;font-weight:700;}
+
+/* ====================== RESPONSIVE ====================== */
+@media (max-width:880px){
+  html{font-size:18px;}
+  .menubar ul{width:auto;gap:18px;}
+  .grid{grid-template-columns:1fr;}
+  .mark{width:88%;}
+  .hero--inner .col{margin-top:-16vw;}
+  .hero--inner .rail{padding-top:24px;}
+  .hero--home .rail{margin-top:18px;}
+  .col{padding-left:0;padding-right:0;background:transparent;}
+  .rail .spore{width:96%;margin:0 0 10px;}
+  .bigdates{margin-top:0;font-size:clamp(38px,9vw,64px);}
+  .footerbox{margin-left:0;}
+  .footerbox .logos{justify-content:flex-start;gap:24px;}
+}
+@media (max-width:560px){
+  .menubar ul{gap:12px;}
+  .menubar a{font-size:.9rem;}
+  .cta{flex:1 1 100%;}
+}
