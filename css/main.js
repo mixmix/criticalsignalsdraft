@@ -22,32 +22,54 @@
 })();
 
 document.addEventListener("DOMContentLoaded", function () {
-  // 2. Parallax: the big spore and the dates/address drift slower than the page.
-  //    Transforms only (no reflow), anchored to 0 at the top so the designed
-  //    layout is untouched, and disabled for reduced-motion users.
+  // 2. Parallax: the spore + dates drift slower than the page, and the hero and
+  //    middle photos drift gently "behind" it. Transforms / background-position only
+  //    (no reflow); the designed layout is untouched and it's off for reduced-motion.
   if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-    const layers = [];
+    // elements that translate proportionally to page scroll (anchored at the top)
+    const drifters = [];
     document.querySelectorAll(".rail .spore").forEach(function (el) {
-      layers.push({ el: el, rate: 0.34 });
+      drifters.push({ el: el, rate: 0.34 });
     });
     document.querySelectorAll(".bigdates").forEach(function (el) {
-      layers.push({ el: el, rate: 0.20 });
+      drifters.push({ el: el, rate: 0.20 });
     });
 
-    if (layers.length) {
-      let ticking = false;
-      const apply = function () {
-        const y = window.pageYOffset;
-        layers.forEach(function (layer) {
-          layer.el.style.transform = "translate3d(0," + (y * layer.rate).toFixed(1) + "px,0)";
-        });
-        ticking = false;
-      };
-      window.addEventListener("scroll", function () {
-        if (!ticking) { ticking = true; requestAnimationFrame(apply); }
-      }, { passive: true });
-      apply();
-    }
+    // hero background photo: shift its background-position (any reveal stays hidden
+    // behind the sticky menu, so no white edges appear)
+    const heroes = Array.prototype.slice.call(document.querySelectorAll(".hero"));
+
+    // middle band photo: drift within a clipped, slightly over-scaled frame so the
+    // edges never expose white (the extra scale is hidden under the column/footer overlaps)
+    const PHOTO_SCALE = 1.14;
+    const photos = Array.prototype.slice.call(document.querySelectorAll(".imgband__photo"));
+    photos.forEach(function (el) { el.style.willChange = "transform"; });
+
+    let ticking = false;
+    const apply = function () {
+      const y = window.pageYOffset;
+      const vh = window.innerHeight;
+
+      drifters.forEach(function (d) {
+        d.el.style.transform = "translate3d(0," + (y * d.rate).toFixed(1) + "px,0)";
+      });
+      heroes.forEach(function (h) {
+        h.style.backgroundPositionY = (y * 0.18).toFixed(1) + "px";
+      });
+      photos.forEach(function (img) {
+        const r = img.getBoundingClientRect();
+        const slack = (r.height * (PHOTO_SCALE - 1)) / 2;        // headroom each side
+        let t = -((r.top + r.height / 2) - vh / 2) * 0.09;       // negative = lag / behind
+        if (t > slack) t = slack; else if (t < -slack) t = -slack;
+        img.style.transform = "translate3d(0," + t.toFixed(1) + "px,0) scale(" + PHOTO_SCALE + ")";
+      });
+      ticking = false;
+    };
+    window.addEventListener("scroll", function () {
+      if (!ticking) { ticking = true; requestAnimationFrame(apply); }
+    }, { passive: true });
+    window.addEventListener("resize", apply, { passive: true });
+    apply();
   }
 
   // 3. Hero outline CTA acting as an inline email field.

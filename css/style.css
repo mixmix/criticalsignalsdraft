@@ -157,8 +157,9 @@ main>section.imgband{margin-top:-26vw;margin-bottom:0;position:relative;z-index:
 .bigdates span{display:block;}
 .bigdates .gap{height:.42em;}
 
-/* ====== MIDDLE IMAGE BAND (home / who): full-width, uncropped natural 16:9 ====== */
-.imgband{position:relative;}
+/* ====== MIDDLE IMAGE BAND (home / who): full-width natural 16:9 ====== */
+/* overflow:hidden clips the slightly over-scaled photo during its parallax drift */
+.imgband{position:relative;overflow:hidden;}
 .imgband__photo{display:block;width:100%;height:auto;}   /* full width, natural height — NEVER cropped */
 
 /* ============ FOOTER — single component ============ */
