@@ -98,4 +98,25 @@ document.addEventListener("DOMContentLoaded", function () {
       }
     });
   });
+
+  // 5. Dark-mode toggle. The saved theme is applied pre-paint by an inline <head>
+  //    script (see build.js); here we just flip it and remember the choice.
+  const root = document.documentElement;
+  const toggle = document.querySelector(".theme-toggle");
+  if (toggle) {
+    const sync = function () {
+      toggle.setAttribute("aria-pressed", root.getAttribute("data-theme") === "dark" ? "true" : "false");
+    };
+    sync();
+    toggle.addEventListener("click", function () {
+      const dark = root.getAttribute("data-theme") === "dark";
+      try {
+        if (dark) { root.removeAttribute("data-theme"); localStorage.setItem("theme", "light"); }
+        else { root.setAttribute("data-theme", "dark"); localStorage.setItem("theme", "dark"); }
+      } catch (e) {
+        if (dark) root.removeAttribute("data-theme"); else root.setAttribute("data-theme", "dark");
+      }
+      sync();
+    });
+  }
 });

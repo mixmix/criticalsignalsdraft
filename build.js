@@ -32,12 +32,18 @@ function markActive(file) {
   return nav.replace('<a href="' + file + '">', '<a class="is-active" href="' + file + '">');
 }
 
+// Applies the visitor's saved theme before first paint (no flash of the wrong theme).
+const THEME_INIT =
+  '<script>try{if(localStorage.getItem("theme")==="dark")' +
+  'document.documentElement.setAttribute("data-theme","dark")}catch(e){}</script>\n';
+
 const pages = fs.readdirSync(SRC).filter((f) => f.endsWith(".html"));
 for (const file of pages) {
   const html = fs
     .readFileSync(path.join(SRC, file), "utf8")
     .replace("<!--#include nav-->", markActive(file))
-    .replace("<!--#include footer-->", footer);
+    .replace("<!--#include footer-->", footer)
+    .replace("</head>", THEME_INIT + "</head>");
   fs.writeFileSync(path.join(ROOT, file), html);
   console.log("built", file);
 }
