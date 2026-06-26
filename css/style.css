@@ -60,11 +60,14 @@ strong,b,h2,h3,h4,.bold{font-weight:700;}
   display:flex;align-items:center;justify-content:flex-end;
   padding:0 var(--pad);
 }
-/* dark-mode toggle — sits in the nav, between the last link and the home spore */
-.theme-toggle-li{flex:0 0 auto;}
+/* dark-mode toggle — floated (out of flex flow, so the 4 nav items keep their
+   original positions) and centred in the gap just left of the home spore */
+.menu-home-li{position:relative;}
 .theme-toggle{
+  position:absolute;top:50%;right:100%;transform:translate(50%,-50%);
+  margin-right:clamp(40px,4vw,82px);
   display:flex;align-items:center;justify-content:center;line-height:0;
-  background:none;border:none;margin:0;padding:0;cursor:pointer;color:var(--ink);
+  background:none;border:none;padding:0;cursor:pointer;color:var(--ink);
 }
 .theme-toggle svg{display:block;width:clamp(20px,1.7vw,26px);height:auto;}
 .theme-toggle:hover{opacity:.65;}
