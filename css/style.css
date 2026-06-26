@@ -23,18 +23,11 @@
   --sans:"D-DIN","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
 
-/* ---- DARK THEME: flip surfaces + text, adapt fields; mono assets inverted below ----
-   --white holds the box/page surface and --ink holds text/borders, so re-pointing the
-   two re-themes nearly the whole site. The teal spore/wordmark + photos work as-is. */
-[data-theme="dark"]{
-  --white:#15171a;
-  --ink:#e9ebee;
-  --field-bg:#23262b;
-  --field-border:#3b4047;
-}
-[data-theme="dark"] .divider{filter:invert(1);}                     /* hand-drawn lines: dark→light */
-[data-theme="dark"] .footerbox .logos img{filter:invert(1);}        /* partner logos: black→light */
-[data-theme="dark"] .menu-home img{filter:brightness(0) invert(1);} /* menu spore: black→light */
+/* ---- DARK = a full photographic negative of the light site ----
+   A single invert filter flips everything: surfaces, text, photos, logos, and the
+   teal (which becomes its true negative, a deep red). data-theme lives on <html>. */
+[data-theme="dark"]{background:#000;}
+[data-theme="dark"] body{filter:invert(1);}
 
 *{box-sizing:border-box;}
 /* base size scales with viewport so it matches the 1920px design */
