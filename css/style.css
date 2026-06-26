@@ -57,15 +57,16 @@ strong,b,h2,h3,h4,.bold{font-weight:700;}
 .menubar{
   position:sticky;top:0;margin-top:calc(var(--navh) * -1);z-index:70;background:transparent;
   min-height:var(--navh);
-  display:flex;align-items:center;justify-content:space-between;
+  display:flex;align-items:center;justify-content:flex-end;
   padding:0 var(--pad);
 }
-/* dark-mode toggle — sits at the far left of the bar; colour follows the theme */
+/* dark-mode toggle — sits in the nav, between the last link and the home spore */
+.theme-toggle-li{flex:0 0 auto;}
 .theme-toggle{
-  flex:0 0 auto;display:flex;align-items:center;justify-content:center;line-height:0;
-  background:none;border:none;margin:0;padding:6px;cursor:pointer;color:var(--ink);
+  display:flex;align-items:center;justify-content:center;line-height:0;
+  background:none;border:none;margin:0;padding:0;cursor:pointer;color:var(--ink);
 }
-.theme-toggle svg{display:block;width:clamp(22px,1.9vw,28px);height:auto;}
+.theme-toggle svg{display:block;width:clamp(20px,1.7vw,26px);height:auto;}
 .theme-toggle:hover{opacity:.65;}
 /* persistent small black spore at the far right — links home */
 .menu-home{flex:0 0 auto;display:flex;align-items:center;line-height:0;}
