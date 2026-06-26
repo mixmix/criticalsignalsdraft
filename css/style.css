@@ -28,6 +28,9 @@
    teal (which becomes its true negative, a deep red). data-theme lives on <html>. */
 [data-theme="dark"]{background:#000;}
 [data-theme="dark"] body{filter:invert(1);}
+/* keep the people portraits positive (re-invert cancels the page invert) */
+[data-theme="dark"] .person__photo{filter:grayscale(1) invert(1);}
+[data-theme="dark"] .person__photo--empty{filter:invert(1);}
 
 *{box-sizing:border-box;}
 /* base size scales with viewport so it matches the 1920px design */
