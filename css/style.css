@@ -69,7 +69,11 @@ strong,b,h2,h3,h4,.bold{font-weight:700;}
   display:flex;align-items:center;justify-content:center;line-height:0;
   background:none;border:none;padding:0;cursor:pointer;color:var(--ink);
 }
-.theme-toggle svg{display:block;width:clamp(20px,1.7vw,26px);height:auto;}
+/* E8 — vertical stacked pair: filled square over an outlined square (lo-fi pixels) */
+.theme-toggle__px{display:flex;flex-direction:column;gap:clamp(5px,0.55vw,7px);}
+.theme-toggle__px span{display:block;width:clamp(10px,0.95vw,13px);height:clamp(10px,0.95vw,13px);}
+.theme-toggle__px .f{background:currentColor;}
+.theme-toggle__px .e{box-shadow:inset 0 0 0 1.5px currentColor;}
 .theme-toggle:hover{opacity:.65;}
 /* persistent small black spore at the far right — links home */
 .menu-home{flex:0 0 auto;display:flex;align-items:center;line-height:0;}
